@@ -1,0 +1,90 @@
+-- CRIAÃ‡ÃƒO DA INTERFACE SIMPLES
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local Title = Instance.new("TextLabel")
+local SpeedBtn = Instance.new("TextButton")
+local JumpBtn = Instance.new("TextButton")
+local LagBtn = Instance.new("TextButton")
+
+-- ConfiguraÃ§Ãµes do Menu (Pequeno)
+ScreenGui.Parent = game.CoreGui
+MainFrame.Name = "DeltaMiniMenu"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+MainFrame.Position = UDim2.new(0.1, 0, 0.1, 0)
+MainFrame.Size = UDim2.new(0, 150, 0, 180)
+MainFrame.Active = true
+MainFrame.Draggable = true -- VocÃª pode arrastar ele pela tela
+
+Title.Parent = MainFrame
+Title.Size = UDim2.new(1, 0, 0, 30)
+Title.Text = "DELTA MINI"
+Title.TextColor3 = Color3.new(1, 1, 1)
+Title.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+
+-- BOTÃƒO SPEED (Ciclo: 16 -> 50 -> 100)
+SpeedBtn.Parent = MainFrame
+SpeedBtn.Position = UDim2.new(0, 10, 0, 40)
+SpeedBtn.Size = UDim2.new(0, 130, 0, 35)
+SpeedBtn.Text = "Speed: Normal"
+SpeedBtn.BackgroundColor3 = Color3.fromRGB(70, 70, 70)
+SpeedBtn.TextColor3 = Color3.new(1, 1, 1)
+
+local speedMode = 1
+SpeedBtn.MouseButton1Click:Connect(function()
+    if speedMode == 1 then
+        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 50
+        SpeedBtn.Text = "Speed: 50"
+        speedMode = 2
+    elseif speedMode == 2 then
+        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 100
+        SpeedBtn.Text = "Speed: 100"
+        speedMode = 3
+    else
+        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 16
+        SpeedBtn.Text = "Speed: Normal"
+        speedMode = 1
+    end
+end)
+
+-- BOTÃƒO INFINITE JUMP
+JumpBtn.Parent = MainFrame
+JumpBtn.Position = UDim2.new(0, 10, 0, 85)
+JumpBtn.Size = UDim2.new(0, 130, 0, 35)
+JumpBtn.Text = "Inf. Jump: OFF"
+JumpBtn.BackgroundColor3 = Color3.fromRGB(70, 70, 70)
+JumpBtn.TextColor3 = Color3.new(1, 1, 1)
+
+local infJump = false
+JumpBtn.MouseButton1Click:Connect(function()
+    infJump = not infJump
+    JumpBtn.Text = infJump and "Inf. Jump: ON" or "Inf. Jump: OFF"
+end)
+
+game:GetService("UserInputService").JumpRequest:Connect(function()
+    if infJump then
+        game.Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid"):ChangeState("Jumping")
+    end
+end)
+
+-- BOTÃƒO OPTIMIZER (LAG)
+LagBtn.Parent = MainFrame
+LagBtn.Position = UDim2.new(0, 10, 0, 130)
+LagBtn.Size = UDim2.new(0, 130, 0, 35)
+LagBtn.Text = "Remover Lag"
+LagBtn.BackgroundColor3 = Color3.fromRGB(70, 70, 70)
+LagBtn.TextColor3 = Color3.new(1, 1, 1)
+
+LagBtn.MouseButton1Click:Connect(function()
+    local settings = settings()
+    settings.Rendering.QualityLevel = 1
+    for _, v in pairs(game:GetDescendants()) do
+        if v:IsA("Part") or v:IsA("MeshPart") then
+            v.Material = Enum.Material.Plastic
+            v.Reflectance = 0
+        elseif v:IsA("Decal") or v:IsA("Texture") then
+            v:Destroy()
+        end
+    end
+    LagBtn.Text = "Otimizado!"
+end)
